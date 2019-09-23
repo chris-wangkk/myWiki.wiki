@@ -20,3 +20,34 @@ MySQL 5.6 引入参数 relay_log_info_repository，将该参数设置为table时
 
 # 2.myisam与innodb
 ## 区别
+
+# 3.基本操作
+insert into **table (**表字段) values (记录1对应的值),(记录2对应的值)...;
+delete from where ***;
+update **table set 表字段=对应的值... where ***;	
+select ** from ** where **;
+--->
+select {distinct} 要检索的列(单列,多列,全列) from 从哪些表中检索 where 过滤条件 {order by 列名} {limit 起始,行数} 
+
+# 4.连接DB
+mysql -h主机地址 -P端口号 -u用户名 －p用户密码 -D要连接的数据库
+
+# 5.修改密码
+##方法1
+mysqladmin -u用户名 -p旧密码 password 新密码
+##方法2
+SET PASSWORD FOR 'root'@'localhost' = PASSWORD('newpass');
+##方法3
+use mysql;
+UPDATE user SET Password = PASSWORD('newpass') WHERE user = 'root';
+FLUSH PRIVILEGES;
+
+# 6.增加新用户
+以root连入mysql
+grant select on 数据库.* to 用户名@登录主机 identified by \"密码\"
+
+# 7.显示服务器信息
+show status;
+
+# 8.显示授予用户的安全权限
+show grants;
