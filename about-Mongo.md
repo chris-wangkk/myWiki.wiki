@@ -37,3 +37,6 @@ VS 关系型数据库
 		MongoDB提供了map/reduce方法来进行数据的批处理及聚集操作
 #GridFS
 	MongoDB中用来存储大文件而定义的一种文件系统,MongoDB默认是用BSON格式来对数据进行存储和网络传输,但由于BSON文档对象在MongoDB中最大为4MB,无法存储大的对象--->GridFS
+
+
+--shardsv	声明该mongod属于分片集群之一
