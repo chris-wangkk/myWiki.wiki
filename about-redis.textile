@@ -1,0 +1,38 @@
+1.expire key(过期键)
+(1)Redis设置key过期时间的命令
+(2)Redis是怎么实现过期时间设置,如何判断键过期
+(3)过期键的删除策略以及Redis过期键的删除策略以及实现
+(4)其他环节中是怎么处理过期键的呢（比如AOF、RDB）
+----->
+(1)redis数据库在数据库服务器中使用了redisDb数据结构
+typedef struct redisDb {
+     dict *dict;     /* 键空间 key space,用来保存数据库中的所有键值对 */
+     dict *expires;    /* 过期字典 ,保存数据库中所有键的过期时间*/
+     dict *blocking_keys;  /* Keys with clients waiting for data (BLPOP) */
+     dict *ready_keys;   /* Blocked keys that received a PUSH */
+     dict *watched_keys;   /* WATCHED keys for MULTI/EXEC CAS */
+     struct evictionPoolEntry *eviction_pool; /* Eviction pool of keys */
+     int id;      /* Database ID */
+     long long avg_ttl;   /* Average TTL, just for stats */
+} redisDb;
+(2)设置过期时间命令
+EXPIRE \<key> \<ttl>：命令用于将键key的过期时间设置为ttl秒之后
+PEXPIRE \<key> \<ttl>：命令用于将键key的过期时间设置为ttl毫秒之后
+EXPIREAT \<key> \<timesramp>：命令用于将key的过期时间设置为timrestamp所指定的秒数时间戳
+PEXPIREAT \<key> \<timesramp>：命令用于将key的过期时间设置为timrestamp所指定的毫秒数时间戳
+###过期时间保存以及判定
+通过过期字段进行判定：
+<1>检查给定键是否存在于过期字典，如果存在，取出键的过期时间
+<2>通过判断当前UNIX时间戳是否大于键的过期时间，是的话，键已过期，相反则键未过期
+(3)过期键删除策略
+<1>定时删除：在设置键的过期时间的同时，创建一个定时任务，当键达到过期时间时，立即执行对键的删除操作
+优点：定时删除策略可以保证过期键会尽可能快地被删除，并释放所占用的内存
+缺点：对cpu时间不友好，在过期键比较多时，删除任务会占用很大一部分cpu时间，在内存不紧张但cpu时间紧张的情况下，将cpu时间用在删除和当前任务无关的过期键上，影响服务器的响应时间和吞吐量
+--------->重空间轻时间
+<2>惰性删除：放任键过期不管，但在每次从键空间获取键时，都检查取得的键是否过期，如果过期的话，就删除该键，如果没有过期，就返回该键
+优点：对cpu时间友好，在每次从键空间获取键时进行过期键检查并是否删除，删除目标也仅限当前处理的键，这个策略不会在其他无关的删除任务上花费任何cpu时间
+缺点：对内存不友好，过期键过期也可能不会被删除，导致所占的内存也不会释放。甚至可能会出现内存泄露的现象，当存在很多过期键，而这些过期键又没有被访问到，这会可能导致它们会一直保存在内存中，造成内存泄露
+--------->轻空间重时间
+<3>定期删除：每隔一点时间，程序就对数据库进行一次检查，删除里面的过期键，至于要删除多少过期键，以及要检查多少个数据库，则由算法决定
+优点：
+缺点：
