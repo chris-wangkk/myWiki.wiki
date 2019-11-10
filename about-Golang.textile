@@ -108,3 +108,73 @@ go函数特点：
   nextInt := intSeq() //intSeq()中返回一个匿名函数（个人觉得闭包的原理是基于go特有的变量空间分配和gc机制，只要数据被引用则不会被gc）
 4.递归
 
+#结构体里的方法
+func(obj 结构体//接收器)方法名(参数表) (返回值表) {...}  //这里接收器可以传值或传指，具体是看方法里接收器的定义（而不是看调用时用到的变量是否是指针，编译器会根据方法中的定义自动适配）。
+
+#接口
+方法特征的命名集合（类似接口类那样）与传统的C++等语言不同的是，采用的实现机制遵从鸭子定义，结构体类型只要实现了接口中的所有方法即可，无需存在继承关系（go中本身也没有特定的继承语法）
+
+#错误处理
+import "errors"
+error接口
+函数：
+errors.New(***)  //构造一个使用给定的错误信息的基本error 值
+---->自定义错误类型（只需对应结构体类型实现 Error() string 接口即可）
+
+#协程
+并行的执行：用户态层面的执行单元，当多个协程并行执行时对操作系统是不感知的（操作系统的执行单元是线程）
+
+#有关协程的辅助特性
+1.通道
+连接多个 Go 协程的管道
+（1）创建一个新的通道
+channel := make(chan val-type)
+（2）发送 一个新的值到通道中（在没有缓冲的情况下（默认通道是 无缓冲 的）操作是阻塞，直到接收方准备完毕）
+channel <-
+（3）从通道中 接收 一个值（在没有缓冲的情况下（默认通道是 无缓冲 的）操作是阻塞，直到发送方准备完毕）
+<- channel
+------>有缓冲的通道：channel := make(chan val-type, 缓存限定数量的值)；缓存满了还是会阻塞
+------>利用阻塞的效果，可利用通道来同步协程间的状态
+------>可细化下通道的方向（只用来接收还是发送）：
+  chan<- val-type：只用来发送的通道类型
+  <-chan val-type：只用来接收的通道类型
+（4）通道的关闭
+2.各种骚操作
+（1）通道选择器（同时等待多个通道操作）
+配方：goroutine+channel+select
+eg：
+c1 := make(chan bool)
+c2 := make(chan bool)
+go func(){
+  ...
+  c1<-true
+}()
+go func(){
+  ...
+  c2<-true
+}()
+for ...
+select {
+case <-c1:
+  ...
+case <-c2:
+  ...
+}
+（2）超时处理（同时等待多个通道操作）---->实际直接采用context包来生成超时上下文来实现
+配方：goroutine+channel+select+time包
+eg：
+select {
+    case res := <-c1:
+        fmt.Println(res)
+    case <-time.After(time.Second * 1):  //增加超时机制，超过1秒则走给分支（超时处理）
+        fmt.Println("timeout 1")
+    }
+（3）非阻塞通道操作（实现非阻塞 的发送、接收，甚至是非阻塞的多路 select）
+配方：goroutine+channel+select
+eg：
+select {
+    case msg := <-messages:
+        fmt.Println("received message", msg)
+    default:      //增加default分支，实现非阻塞效果
+        fmt.Println("no message received")
+    }
