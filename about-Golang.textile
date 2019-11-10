@@ -139,6 +139,9 @@ channel <-
   chan<- val-type：只用来发送的通道类型
   <-chan val-type：只用来接收的通道类型
 （4）通道的关闭
+关闭一个通道意味着不能再向这个通道发送值（硬要发送会panic: send on closed channel）-->用来给这个通道的接收方传达工作已经完成的信息（通过 j, more := <-channel 中的more判断通道是否关闭，若关闭more的值为false；如果不看more去接收一个关闭的通道，则会收到通道里类型的默认值）
+总结：
+一般而言，由发送方来控制是否关闭通道；接收方则通过第二个参数来判断通道是否关闭
 2.各种骚操作
 （1）通道选择器（同时等待多个通道操作）
 配方：goroutine+channel+select
