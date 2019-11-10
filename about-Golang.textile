@@ -141,8 +141,23 @@ channel <-
 （4）通道的关闭
 关闭一个通道意味着不能再向这个通道发送值（硬要发送会panic: send on closed channel）-->用来给这个通道的接收方传达工作已经完成的信息（通过 j, more := <-channel 中的more判断通道是否关闭，若关闭more的值为false；如果不看more去接收一个关闭的通道，则会收到通道里类型的默认值）
 总结：
-一般而言，由发送方来控制是否关闭通道；接收方则通过第二个参数来判断通道是否关闭
-2.各种骚操作
+一般而言，由发送方来控制是否关闭通道；接收方则通过第二个参数来判断通道是否关闭（但可以接收关闭通道里缓冲的数据）
+（5）通道遍历
+for elem := range channel
+若channel没有关闭，则循环中继续阻塞执行，等待接收
+2.通道的应用封装
+（1）定时器
+import "time"
+timer1 := time.NewTimer(time.Second * 2)  //创建一个定时器，参数为定时时间
+<-timer1.C  //定时器通道 C 在定时器失效（即设置的时间）的值之前，将一直阻塞
+vs time.Sleep(time.Second * 2) 
+同：都是会定时一段时间（阻塞一段时间）
+异：在定时器失效之前，可以取消这个定时器：timer1.Stop() //调用定时器中的stop方法可取消定时器
+（2）打点器（在固定的时间间隔重复执行，定时执行）
+import "time"
+ticker := time.NewTicker(time.Millisecond * 500) //创建一个打点器，参数为隔多久打一次
+停止打点器：ticker.Stop()
+3.各种骚操作
 （1）通道选择器（同时等待多个通道操作）
 配方：goroutine+channel+select
 eg：
