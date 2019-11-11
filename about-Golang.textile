@@ -149,7 +149,7 @@ for elem := range channel
 （1）定时器
 import "time"
 timer1 := time.NewTimer(time.Second * 2)  //创建一个定时器，参数为定时时间
-<-timer1.C  //定时器通道 C 在定时器失效（即设置的时间）的值之前，将一直阻塞
+<-timer1.C  //定时器通道 C（源码：C <-chan Time） 在定时器失效（即设置的时间）的值之前，将一直阻塞
 vs time.Sleep(time.Second * 2) 
 同：都是会定时一段时间（阻塞一段时间）
 异：在定时器失效之前，可以取消这个定时器：timer1.Stop() //调用定时器中的stop方法可取消定时器
@@ -196,3 +196,33 @@ select {
     default:      //增加default分支，实现非阻塞效果
         fmt.Println("no message received")
     }
+（4）工作池（通过创建n个协程来并行接收并处理请求）
+工作协程（工作者，大部分工作为IO型），从channel-A中获取数据，处理完后发送到channel-B里；通过不停向channel-A中发送数据，使工作者动起来（只要空闲就获取并进行处理）。
+（5）速率限制
+配方：goroutine+channel+ticker
+eg：
+创建一个打点器
+<1>limiter := time.Tick(time.Millisecond * 200)--->定时（200毫秒）通过limiter接收time.Time实例（当前时间）
+<-limiter.C
+<2>limiter := time.NewTicker(time.Millisecond * 200)--->定时（200毫秒）通过limiter.C接收time.Time实例（当前时间）
+<-limiter
+封装在一个goroutine中
+go func() {
+  for t := range time.Tick(time.Millisecond * 200) {
+    burstyLimiter <- t //每隔200毫秒写入到channel（带缓冲，这样可以自主向其中加time.Time来灵活控制）中，后续由该channel来实现速率控制
+  }
+}
+
+#状态管理
+（1）原子计数 
+import "sync/atomic"
+var ops uint64 = 0  //控制的范围（管理的状态范围）为一个变量
+atomic.AddUint64(&ops, 1)  //写
+opsFinal := atomic.LoadUint64(&ops)  //读
+（2）互斥锁
+import "sync"
+var mutex = &sync.Mutex{}
+mutex.Lock()
+。。。  //控制的范围（管理的状态范围）为一段代码
+mutex.Unlock()
+（3）状态协程（goroutine+channel）
