@@ -226,3 +226,38 @@ mutex.Lock()
 。。。  //控制的范围（管理的状态范围）为一段代码
 mutex.Unlock()
 （3）状态协程（goroutine+channel）
+
+#排序
+import "sort"
+方法：
+1.sort.Strings/Ints/...(切片实例)---->对切片（其中的元素类型为基本类型）实例进行排序
+2.sort.IntsAreSorted/...(切片实例)---->切片实例是否已经排好序
+3.自定义排序：
+（1）对一个切片类型进行别名设置 eg：type ByLength []string
+（2）该类型中要实现 sort.Interface 接口中的 Len，Less和 Swap 方法（谓词），就可以使用 sort 包的通用Sort 方法
+Len（得到序列长度） 和 Swap（交换元素） 通常在各个类型中都差不多，Less 将控制实际的自定义排序逻辑（首元素 “小于” 尾元素，则返回true）
+
+#panic
+运行程序将会引起 panic，输出一个错误消息和 Go 运行时栈信息，并且返回一个非零的状态码
+
+#Defer
+1.用来确保一个函数调用在程序执行结束前执行
+2.多个defer时是栈的方式（后进先出）
+
+#字符串操作
+import s "strings"  //给导入的包一个别名
+var p = fmt.Println  //提供一个别名（很像#define）
+----
+s.Contains("test", "es")  //是否包含
+s.Count("test", "t")  //内含几个
+s.HasPrefix("test", "te")  //是否是前缀
+s.HasSuffix("test", "st")  //是否结尾
+s.Index("test", "e")  //第一次出现的位置
+s.Join([]string{"a", "b"}, "-")  //合并一个字符串切片，中间用特定符号隔开
+s.Repeat("a", 5)  //构建一个字符串aaaaa
+s.Replace("foo", "o", "0", -1)  //把foo中的o全换成0
+s.Replace("foo", "o", "0", 1)
+s.Split("a-b-c-d-e", "-")  //按照-做split（注意坑）
+s.ToLower("TEST") //小写
+s.ToUpper("test")  //大写
+----
