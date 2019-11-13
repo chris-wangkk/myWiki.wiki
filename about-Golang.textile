@@ -261,3 +261,19 @@ s.Split("a-b-c-d-e", "-")  //按照-做split（注意坑）
 s.ToLower("TEST") //小写
 s.ToUpper("test")  //大写
 ----
+
+#文件操作
+1.读文件
+import "io/ioutil"
+import "io"
+import "bufio"
+<1>dat, err := ioutil.ReadFile("/tmp/dat") //将文件内容读取到内存
+<2>拆分开来:
+f, err := os.Open("/tmp/dat")   //打开一个文件，得到一个os.File实例f
+b1 := make([]byte, 5); n1, err := f.Read(b1)  //从文件开始位置读取最多5个字节的数据，n1返回实际读取的数据长度
+o2, err := f.Seek(6, 0)  //Seek 到一个文件中已知的位置并从这个位置开始进行读取
+n3, err := io.ReadAtLeast(f, b3, 2)
+r4 := bufio.NewReader(f)   //实现了带缓冲的读取
+f.Close()
+
+2.写文件
