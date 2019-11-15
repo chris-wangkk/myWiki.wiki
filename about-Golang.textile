@@ -277,3 +277,33 @@ r4 := bufio.NewReader(f)   //实现了带缓冲的读取
 f.Close()
 
 2.写文件
+
+#时间
+import "time"
+结构体：
+type Time struct {
+  wall uint64
+  ext  int64
+  loc *Location
+}
+1.now := time.Now()  //得到当前时间(Time实例)
+2.构建一个 Time实例 --> then := time.Date(...)
+3.提取各部分
+  Time类的方法：Year()，Month()...
+4.比较两个时间（之前，之后或者是同一时刻，精确到秒）
+  then.Before(now)
+  then.After(now)
+  then.Equal(now)
+  now.Sub(then)   //返回一个 Duration(type Duration int64) 来表示两个时间点的间隔时间
+5.秒数或者纳秒数
+  now.Unix()
+  now.UnixNano()
+  -->毫秒数不存在，故只能通过 now.UnixNano()/1000000 得到
+6.格式化和解析
+  。。。
+#信号（响应并处理os发送的信号---->很容易联想到channel）
+import "os/signal"
+import "syscall"
+sigs := make(chan os.Signal, 1)  //向一个通道发送 os.Signal 值来进行信号通知
+signal.Notify(sigs, syscall.SIGINT, syscall.SIGTERM)  //注册指定的接收通道注册特定信号
+sig := <-sigs   //一旦有信号则接收
