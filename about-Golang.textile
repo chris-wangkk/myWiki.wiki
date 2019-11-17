@@ -301,6 +301,24 @@ type Time struct {
   -->毫秒数不存在，故只能通过 now.UnixNano()/1000000 得到
 6.格式化和解析
   。。。
+
+#命令行参数（用于指定程序运行参数）
+import "os"
+os.Args  //切片，提供原始命令行参数（其中第一个参数是该程序的路径，后面就是程序的参数）
+---->更标准的做法：
+命令行标志（命令行程序指定选项）
+import "flag" //支持基本的命令行标志解析，基本的标记声明仅支持字符串、整数和布尔值选项
+wordPtr := flag.String("word", "foo", "a string") //三个参数作用分别是：标志，默认值，说明描述，返回值是对应类型的指针
+numbPtr := flag.Int("numb", 42, "an int")
+boolPtr := flag.Bool("fork", false, "a bool")
+--->另一种方式：flag.StringVar(&svar, "svar", "bar", "a string var")
+flag.Parse()  //命令解析
+flag.Args()  //后面的位置参数（flag 包需要所有的标志出现位置参数之前（否则，这个标志将会被解析为位置参数））
+eg：./command-line-flags -word=opt //若省略则采用默认值
+使用 -h 或者 --help 标志来得到自动生成的这个命令行程序的帮助文本
+eg：./command-line-flags -h
+提供一个没有使用 flag 包指定的标志，程序会输出一个错误信息，并再次显示帮助文本
+
 #信号（响应并处理os发送的信号---->很容易联想到channel）
 import "os/signal"
 import "syscall"
