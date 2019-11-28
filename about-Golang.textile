@@ -356,3 +356,17 @@ c := make([]int, 0, l)      // 堆 动态分配不定空间
 传递指针可以减少底层值的拷贝，可以提高效率，但是如果拷贝的数据量小，由于指针传递会产生逃逸，可能会使用堆，也可能会增加GC的负担，所以传递指针不一定是高效的。
 ------------------>得到逃逸分析结果后的措施
 （1）对象池 sync.Pool
+
+
+
+#########################################环境
+link：
+https://segmentfault.com/a/1190000020293616
+
+关于go mod
+如果代码库在 $GOPATH 中，module 功能是默认不会开启的；
+开启：export GO111MODULE=on
+GOPROXY 环境变量
+  设置了该变量，下载源代码时将会通过这个环境变量设置的代理地址，而不再是以前的直接从代码库下载（国内代理：https://goproxy.cn）
+  Go1.13 将 GOPROXY 默认成了无法访问的 https://proxy.golang.org ，so从今以后必须先修改 GOPROXY 才能正常使用 go 来开发应用（见上）
+  go env -w GOPROXY=https://goproxy.cn,direct（当 go 在抓取目标模块时，若遇见了 404 错误，那么就回退到 direct 也就是直接去目标模块的源头（比如 GitHub） 去抓取）
