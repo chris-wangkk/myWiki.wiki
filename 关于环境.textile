@@ -1,0 +1,5 @@
+# 代理环境变量设置
+export http_proxy=http://proxyAddress:port
+export https_proxy=http://proxyAddress:port
+或者
+export all_proxy=http://proxyAddress:port
