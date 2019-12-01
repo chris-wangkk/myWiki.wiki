@@ -370,3 +370,31 @@ GOPROXY 环境变量
   设置了该变量，下载源代码时将会通过这个环境变量设置的代理地址，而不再是以前的直接从代码库下载（国内代理：https://goproxy.cn）
   Go1.13 将 GOPROXY 默认成了无法访问的 https://proxy.golang.org ，so从今以后必须先修改 GOPROXY 才能正常使用 go 来开发应用（见上）
   go env -w GOPROXY=https://goproxy.cn,direct（当 go 在抓取目标模块时，若遇见了 404 错误，那么就回退到 direct 也就是直接去目标模块的源头（比如 GitHub） 去抓取）
+
+
+#########################################bytes.Buffer
+一个缓冲byte类型的缓冲器，里面存放的都是byte（操作方式类似队列）
+type Buffer struct {
+	buf      []byte // contents are the bytes buf[off : len(buf)]
+	off      int    // read at &buf[off], write at &buf[len(buf)]
+	lastRead readOp // last read operation, so that Unread* can work correctly.
+}
+a buffer is a variable-sized buffer of bytes with Read and Write methods.the zero value for Buffer is an empty buffer readey to use.
+（1）创建一个Buffer，底层就是一个[]byte 如果buffer变得太大，会panic(ErrTooLarge)
+*var b bytes.Buffer
+*b1 := new(bytes.Buffer)
+*func NewBuffer(buf []byte) *Buffer { return &Buffer{buf: buf} }
+*func NewBufferString(s string) *Buffer
+方法：
+有关写
+func (b *Buffer) Write(p []byte) (n int, err error) //把字节切片 p 写入到buffer中
+func (b *Buffer) WriteString(s string) (n int, err error) //将一个字符串放到缓冲器的尾部
+func (b *Buffer) WriteByte(c byte) error //将一个byte类型的数据放到缓冲器的尾部
+有关读
+func (b *Buffer) Read(p []byte) (n int, err error) {} //按p当前的容量进行读取（同时b类似队列，也相应偏移），满了或者b里没有了就返回
+func (b *Buffer) ReadByte() (c byte, err error) {}  //读取缓冲器头部的第一个byte，缓冲器头部第一个byte被拿掉
+func (b *Buffer) ReadBytes(delim byte) (line []byte, err error) {} //需要一个byte作为分隔符，读的时候从缓冲器里找第一个出现的分隔符（delim），找到后，把从缓冲器头部开始到分隔符之间的所有byte进行返回，作为byte类型的slice，返回后，缓冲器也会空掉一部分
+func (b *Buffer) ReadString(delim byte) (line string, err error)
+func (b *Buffer) ReadFrom(r io.Reader) (n int64, err error) {} //把r里的内容读到缓冲器里，n返回读的数量（应该是写）
+func (b *Buffer) Reset()   //将数据清空，没有数据可读
+func (b *Buffer) String() string {}  //将未读取的数据返回成 string
