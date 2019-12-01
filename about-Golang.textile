@@ -398,3 +398,4 @@ func (b *Buffer) ReadString(delim byte) (line string, err error)
 func (b *Buffer) ReadFrom(r io.Reader) (n int64, err error) {} //把r里的内容读到缓冲器里，n返回读的数量（应该是写）
 func (b *Buffer) Reset()   //将数据清空，没有数据可读
 func (b *Buffer) String() string {}  //将未读取的数据返回成 string
+func (b *Buffer) Bytes() []byte { return b.buf[b.off:] }
