@@ -239,6 +239,8 @@ Len（得到序列长度） 和 Swap（交换元素） 通常在各个类型中�
 
 #panic
 运行程序将会引起 panic，输出一个错误消息和 Go 运行时栈信息，并且返回一个非零的状态码
+panic会停掉当前正在执行的程序（注意，不只是协程），但是与os.Exit(-1)这种直愣愣的退出不同，panic的撤退比较有秩序，他会先处理完当前goroutine已经defer挂上去的任务，执行完毕后再退出整个程序
+panic退出前会执行本goroutine的defer，方式是栈方式（在defer中通过recover截取panic，从而达到try..catch的效果）；但不是本goroutine的defer是不执行的哦
 
 #Defer
 1.用来确保一个函数调用在程序执行结束前执行
