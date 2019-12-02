@@ -401,3 +401,13 @@ func (b *Buffer) ReadFrom(r io.Reader) (n int64, err error) {} //把r里的内�
 func (b *Buffer) Reset()   //将数据清空，没有数据可读
 func (b *Buffer) String() string {}  //将未读取的数据返回成 string
 func (b *Buffer) Bytes() []byte { return b.buf[b.off:] }
+
+#########################################测试
+1.单元测试
+（1）含有单元测试代码的go文件必须以_test.go结尾（如main_test.go，这里前缀最好和要测试的源文件名对应起来），Go语言测试工具只认符合这个规则的文件
+（2）单元测试的函数名必须以Test开头（如TestAdd，这里后缀最好和要测试的函数名对应起来），是可导出公开的函数（首字母大写）；必须接收一个指向testing.T类型的指针，并且不能返回任何值
+（3）执行命令：go test -v
+（4）查看覆盖率
+<1>只输出覆盖率到屏幕 go test -v -coverprofile=c.out
+<2>输出具体的覆盖情况 o tool cover -html=c.out -o=tag.html //打开tag.html可看到具体的覆盖情况
+2.性能测试
