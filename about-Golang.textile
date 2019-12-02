@@ -410,4 +410,6 @@ func (b *Buffer) Bytes() []byte { return b.buf[b.off:] }
 （4）查看覆盖率
 <1>只输出覆盖率到屏幕 go test -v -coverprofile=c.out
 <2>输出具体的覆盖情况 o tool cover -html=c.out -o=tag.html //打开tag.html可看到具体的覆盖情况
+---->monkey patch 
+通过 go mod 方式： import "github.com/bouk/monkey"
 2.性能测试
