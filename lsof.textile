@@ -1,0 +1,4 @@
+列出打开文件（lists openfiles），记住：在Unix中一切（包括网络套接口）都是文件
+1.使用-i显示所有连接
+eg：lsof  -iTCP  //仅显示TCP连接
+eg：使用-i:port来显示与指定端口相关的网络信息（lsof  -i :22）
