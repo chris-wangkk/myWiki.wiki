@@ -1,0 +1,7 @@
+1.网络相关
+/etc/services 服务解释文件（四层协议+端口：协议名）
+/proc/net/tcp TCP套接字信息（包含了套接字的inode信息，与netstat -atpn结合分析）
+--->/proc/net/三层协议or四层协议
+
+2.进程相关
+/proc/<pid>/fd   指定进程中的套接字信息（打开的文件、网络连接）
