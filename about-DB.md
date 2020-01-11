@@ -51,3 +51,7 @@ show status;
 
 # 8.显示授予用户的安全权限
 show grants;
+
+# 9.分页查询
+select * from ** limit {offset_val} {limit_val};
+select * from ** limit {limit_val} offset {offset_val};
