@@ -1,4 +1,16 @@
 # tcpdump使用
+tcpdump 默认只会截取前 96 字节的内容--->要想截取所有的报文内容,可使用 -s number //number要截取的报文字节数,若为0则表示截取报文全部内容
+-n 						表示不要解析域名直接显示 ip
+-nn 					不要解析域名和端口
+-X 						同时用 hex 和 ascii 显示报文的内容
+-XX 					同-X,但同时显示以太网头部
+-S 						显示绝对的sequence number而不是相对编号
+-i ***(ethi/any...) 	监听指定网卡,any表示所有的网卡
+-v,-vv,-vvv				显示更多的详细信息
+-c number				截取number个包后结束
+-A						只使用 ascii 打印报文的全部数据,不要和 -X 一起使用
+
+
 监视指定网络接口的数据包   tcpdump -i eth1
 
 监视指定主机的数据包   tcpdump host 主机名/ip地址
