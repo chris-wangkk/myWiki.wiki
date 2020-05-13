@@ -34,3 +34,7 @@ git config --list			查看Git所有配置
 git config --global --unset	删除全局配置项
 
 git config --global --edit	编辑配置文件
+
+
+打标签
+https://git-scm.com/book/zh/v2/Git-%E5%9F%BA%E7%A1%80-%E6%89%93%E6%A0%87%E7%AD%BE
