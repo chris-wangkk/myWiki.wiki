@@ -38,3 +38,28 @@ git config --global --edit	编辑配置文件
 
 打标签
 https://git-scm.com/book/zh/v2/Git-%E5%9F%BA%E7%A1%80-%E6%89%93%E6%A0%87%E7%AD%BE
+
+在本地创建tag
+git tag -a v1.0{版本号} -m 'this is test version 1.0'{注释} //无注释会失败，提示写
+
+标签默认是打在最新提交得commit上的，若要关联某次标签
+1.查看历史提交的commit_id
+git log --oneline
+2.关联某次提交打标签
+git tag -a v0.5{版本号} a5c6877{commit_id} -m 'v0.5'{注释}
+
+查看标签
+1.列表
+git tag
+2.指定标签详情
+git show v1.0{版本号}
+
+将本地标签推送到远程分支
+git push origin master --tags
+
+删除远程分支标签（直接推送空的同名标签到到远程分支）
+git push origin master :refs/tags/v0.8{远程分支标签}
+
+删除本地标签
+git tag -d v0.8{版本号}
+
