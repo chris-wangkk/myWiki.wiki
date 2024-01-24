@@ -63,3 +63,20 @@ git push origin master :refs/tags/v0.8{远程分支标签}
 删除本地标签
 git tag -d v0.8{版本号}
 
+# 修改远程仓库地址
+## 现象：拉取时报错：fatal: unable to access *****
+## 处理：
+## eg：旧地址（https://git.code.oa.com/test.git）；新地址（https://git.woa.com/test.git）
+## 1.通过命令重置
+## git remote set-url origin https://git.code.oa.com/test.git https://git.woa.com/test.git
+## 2.修改配置文件
+## cd test/.git; vim config
+## [remote "origin"]
+##  url = https://git.woa.com/test.git
+## 3.先删后加
+## git remote rm origin
+## git remote add origin https://git.woa.com/test.git
+
+# 修改提交的注释（一般就是最后一次的）
+## git commit --amend
+## 此时会打开注释界面，直接进入修改保存即可
