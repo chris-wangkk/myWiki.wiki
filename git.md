@@ -80,3 +80,11 @@ git tag -d v0.8{版本号}
 # 修改提交的注释（一般就是最后一次的）
 ## git commit --amend
 ## 此时会打开注释界面，直接进入修改保存即可
+
+git LFS(Large File Storage)
+对于如模型or设计等大文件（几个G），对仓库会增加很大体积。使用git lfs track后指向git push时，git lfs会截取要管理的大文件，并将其传至git lfs的服务器中（减轻仓库体积）
+-----
+how：
+1.告知lfs需要管理的大文件（eg：model.pb），运行命令git lfs track model.pb
+2.将管理文件.gitattributes添加到git库 git add .gitattributes
+3.将大文件添加到.git仓库中（与其他添加方式一样）
