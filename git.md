@@ -88,3 +88,8 @@ how：
 1.告知lfs需要管理的大文件（eg：model.pb），运行命令git lfs track model.pb
 2.将管理文件.gitattributes添加到git库 git add .gitattributes
 3.将大文件添加到.git仓库中（与其他添加方式一样）
+
+回退：
+git commit后的文件怎么回退？
+git reset --soft HEAD~1 //撤销上一次的提交，但保留更改（即：想把改动恢复到暂存区）
+git reset --hard HEAD~1 //撤销提交并删除暂存区的更改
